@@ -1,0 +1,40 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit</title>
+</head>
+<body>
+
+<h1>Edit restaurant</h1>
+
+<form id="editForm">
+
+    <input type="text" name="name" value="{{post.name}}">
+    <br><br>
+
+    <input type="text" name="specialization" value="{{post.specialization}}">
+    <br><br>
+
+    <input type="text" name="address" value="{{post.address}}">
+    <br><br>
+
+    <input type="text" name="website" value="{{post.website}}">
+    <br><br>
+
+    <input type="text" name="phone_number" value="{{post.phone_number}}">
+    <br><br>
+
+    <button type="submit">
+        Save
+    </button>
+
+</form>
+
+<script src="{% static 'myapp/js/edit.js' %}"></script>
+<script src="{% static 'myapp/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

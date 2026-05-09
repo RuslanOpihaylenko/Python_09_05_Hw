@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'myapp/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+      <title>Main</title>
+</head>
+<body>
+     <header>
+        <h1>My Website</h1>
+    </header>
+
+
+    <main>
+  <form id="form" method="post">
+    <label>Name:</label><br>
+    <input type="text" name="name"><br><br>
+
+    <label>Specialization:</label><br>
+    <input type="text" name="specialization"><br><br>
+
+    <label>Address:</label><br>
+    <input type="text" name="address"><br><br>
+
+    <label>Website:</label><br>
+    <input type="text" name="website"><br><br>
+
+    <label>Phone number:</label><br>
+    <input type="text" name="phone_number"><br><br>
+
+    <button type="submit">Send</button>
+</form>
+<form action="/search/" method="get">
+    <input type="text" name="q" placeholder="Search specialization">
+
+    <button type="submit">
+        Search
+    </button>
+</form>
+{% if query %}
+<h3>
+    Search result: "{{ query }}"
+</h3>
+<a href="/" class="btn btn-primary">
+    Show all
+</a>
+{% endif %}
+{% if not data %}
+<tr>
+    <td colspan="8">
+        No restaurants found
+    </td>
+</tr>
+{% endif %}
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Name</th>
+      <th>Specialization</th>
+      <th>Address</th>
+      <th>Website</th>
+      <th>Phone</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% if data%}
+    {%for post in data%}
+    <tr>
+      <td>{{ post.id }}</td>
+      <td>{{ post.name }}</td>
+      <td>{{ post.specialization }}</td>
+      <td>{{ post.address }}</td>
+      <td>{{ post.website }}</td>
+      <td>{{ post.phone_number }}</td>
+
+      <td>
+        <a href="/delete/{{post.id}}/" class="btn btn-danger">
+          Delete
+        </a>
+      </td>
+      <td>
+    <a href="/edit/{{post.id}}/" class="btn btn-warning">
+      Edit
+    </a>
+    </td>
+    </tr>
+    {%endfor%}
+    {% endif %}
+  </tbody>
+</table>
+    </main>
+
+    <footer>
+        © 2026 My Website
+    </footer>
+<script src="{% static 'myapp/js/form.js' %}"></script>
+<script src="{% static 'myapp/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
